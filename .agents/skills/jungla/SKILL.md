@@ -85,7 +85,7 @@ You are a conductor. The exact grammar comes from the binary when you use it: `o
 4. A worker's question: answer it yourself (you are the PO and the tech lead). Only an owner-reserved call goes to `bot:Aurora`.
 5. On `worker_done`: verify the result yourself (git ancestry, Jira state, the PR), release the worker and remove its worktree **in the same turn**, drop it from `active_runs`, write the journal line.
 
-**Delegating to the cloud (optional fallback).** Only when the local machine is constrained and the owner enables cloud execution for MYM: see `references/cloud-delegation.md` and `autonomous-delivery/references/cloud-execution.md`. You stay local and keep everything that needs authentication (Jira, migrations, review, secret-backed tests, merge). The cloud environment id lives in `$JUNGLA_STATE_DIR/cloud-pilot/${JUNGLA_PROJECT}-env.id`.
+**Delegating to the cloud (Antigravity Remote).** Heavy ticket implementation can also be delegated 100% to a remote Linux devbox via `scripts/cloud-worker.sh` (`agy --remote-agent`, configured by `JUNGLA_CLOUD_BACKEND`, `JUNGLA_REMOTE_PROJECT`, `JUNGLA_REMOTE_REPO` in `jungla.conf`, with `claude-cloud` fallback): see `references/cloud-delegation.md`. You stay local and keep everything that needs authentication (Jira, migrations, review, secret-backed tests, merge).
 
 Small things you do yourself in the main checkout: one or two files, a Jira transition, a SQL read, a bridge file. Before touching a file: `git fetch` and, if the tree is clean, `git merge --ff-only origin/staging`; if it is dirty with someone else's work, do not touch those paths and do not commit them.
 
@@ -98,9 +98,10 @@ Small things you do yourself in the main checkout: one or two files, a Jira tran
 | `references/ganks.md` | the four ganks plus the student blocker and the story status request, with their JQL and procedures |
 | `references/missions.md` | the proactive missions and recurring duties (initial backlog) |
 | `references/bridge.md` | your side of the tutor bridge |
-| `references/cloud-delegation.md` | optional cloud-session delegation reference (fallback when local OpenCode workers are not used) |
+| `references/cloud-delegation.md` | Antigravity Remote (`agy --remote-agent`) cloud worker delegation and devbox probe notes |
 | `references/owner-requests.md` | asking the owners for a decision or an action through the Aurora bot |
 | `references/learnings.md` | the live-skill log |
+| `scripts/cloud-worker.sh` | cloud-delegation wrapper (`agy --remote-agent`, `--dry-run`, `claude-cloud` fallback) |
 | `scripts/wait-jungla.sh` | the watcher (zero tokens); `--probe` prints the gank JQL and counts |
 | `scripts/bridge.sh` | write `answer` / `review-request`, close an inbox file |
 | `scripts/slack.sh` | resolve the channel, post as the Aurora bot |
