@@ -19,5 +19,5 @@
     "skipLibCheck": true
   },
   "include": ["cli/**/*.ts", "scripts/**/*.ts", ".agents/**/*.ts"],
-  "exclude": ["node_modules", "cli/legacy", "cli/resend.ts", "cli/sync-openapi.ts", "cli/xray"]
+  "exclude": ["node_modules"]
 }
