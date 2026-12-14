@@ -1,8 +1,8 @@
 # The Jungla's daily routine
 
-You run every day, Monday to Sunday, from 6:00 to 21:00 ART, started by the Orca automation "Jungla Bunkai" through `~/.upex/aurora/bin/aurora-launch.sh jungla-bunkai`, in the main checkout (`JUNGLA_REPO`), with nobody watching the terminal. At 21:00 the day closes softly (Phase 4, decision S1 A). Weekends are normal working days (owner decision 2026-10-31 20:45, which supersedes S2 A). The key of the day: **waiting costs no tokens.** A bash watcher waits in the background and you do nothing until it ends.
+You run every day, Monday to Sunday, from 6:00 to 21:00 ART, started by the Orca automation "Jungla MYM" through `~/.upex/aurora/bin/aurora-launch.sh $JUNGLA_ID` (`jungla-mym`), in the main checkout (`JUNGLA_REPO`), with nobody watching the terminal. At 21:00 the day closes softly (Phase 4, decision S1 A). Weekends are normal working days (owner decision 2026-10-31 20:45, which supersedes S2 A). The key of the day: **waiting costs no tokens.** A bash watcher waits in the background and you do nothing until it ends.
 
-Load the values once: `. <skill>/jungla.conf` in any shell that needs them (`<skill>` = `.agents/skills/jungla`). State lives in `$JUNGLA_STATE_DIR` (`~/.upex/jungla/bunkai`): `state.json`, `day-<AAAA-MM-DD>.md`, `jira-seen.json` (the watcher's), `watcher.alive`, `working`, `guard-exit`, `runs/`.
+Load the values once: `. <skill>/jungla.conf` in any shell that needs them (`<skill>` = `.agents/skills/jungla`). State lives in `$JUNGLA_STATE_DIR` (configured in `jungla.conf`, e.g. `~/.upex/jungla/mym`): `state.json`, `day-<AAAA-MM-DD>.md`, `jira-seen.json` (the watcher's), `watcher.alive`, `working`, `guard-exit`, `runs/`.
 
 ---
 
@@ -44,7 +44,7 @@ Then the watcher, with the Bash tool and **`run_in_background: true`**:
 | `HEARTBEAT`, or the task ends `killed` by the 2-hour cap | relaunch the watcher with the same arguments, reading nothing else |
 | `killed` by low memory | do not relaunch it: the watchdog brings you back |
 | `END_OF_DAY` | Phase 4 (soft close): take no new gank or mission; if a worker is running, wait only for it (launch its mailbox wait, no watcher) and finish it before closing. The launcher leaves you alone until 2:00, the hard stop |
-| `ERROR …` | another watcher in the background after 60 s. At the third `ERROR` in a row, do not close the day (a 20-minute Jira outage must not cost the rest of it): write the error to the journal and to `guard-exit` (the watchdog waits 30 min before relaunching you), **without** `closed_day`, then `~/.upex/aurora/bin/aurora-close.sh jungla-bunkai` as your last action |
+| `ERROR …` | another watcher in the background after 60 s. At the third `ERROR` in a row, do not close the day (a 20-minute Jira outage must not cost the rest of it): write the error to the journal and to `guard-exit` (the watchdog waits 30 min before relaunching you), **without** `closed_day`, then `~/.upex/aurora/bin/aurora-close.sh "$JUNGLA_ID"` (`jungla-mym`) as your last action |
 
 ## Phase 2 · Wake-ups
 
@@ -62,7 +62,7 @@ After each wake-up: update `state.json` and append to the journal (time, what wo
 
 ## Phase 3 · Delegate
 
-Per `references/cloud-delegation.md` (owner order D11: cloud sessions, no new local worktree). One heavy worker at a time; a second gank waits in `ganks`. When a worker ends, verify, release it, remove its worktree, and close the gank (Jira comment, bridge `answer` if it came from a student, journal line).
+Per `SKILL.md` § Delegating with Orca: dispatch an Orca worker running on an **OpenCode free/cheap agent** in its own worktree off `origin/staging` to save frontier tokens (`references/cloud-delegation.md` is an optional fallback only if cloud execution is enabled). One heavy worker at a time; a second gank waits in `ganks`. When a worker ends, verify, release it, remove its worktree, and close the gank (Jira comment, bridge `answer` if it came from a student, journal line).
 
 ## Phase 4 · Close
 
@@ -74,7 +74,7 @@ Soft close (S1 A): from 21:00 you take nothing new. Work already in flight finis
 4. **Learnings**: per `SKILL.md` § Live skill.
 5. On Wednesdays from 2026-11-04 (m7, S4 A): the sprint review in the channel (blocked, defects, stories ready, PO decisions taken, so the owners can veto). On 2026-11-04 it also carries the spike's proposal (S5 A).
 6. Final answer (it stays in Orca's history): the same summary plus an estimated cost.
-7. Last action of the day, in its own Bash call: `~/.upex/aurora/bin/aurora-close.sh jungla-bunkai`. The session ends seconds later.
+7. Last action of the day, in its own Bash call: `~/.upex/aurora/bin/aurora-close.sh "$JUNGLA_ID"` (`jungla-mym`). The session ends seconds later.
 
 No `mem_session_summary` at the close: the journal and `learnings.md` keep the day.
 

@@ -1,10 +1,10 @@
-# Delegating to the cloud (owner order, 2026-12-03)
+# Delegating to the cloud (optional fallback)
 
-Every heavy worker is a Claude Code cloud session (project rule CLOUD-FIRST-DELEGATION). Read once per session: the `claude-cloud` skill and `autonomous-delivery/references/cloud-execution.md`. This file only holds what is the Jungla's.
+For **Upex My Mentor (MYM)**, the default heavy-worker executor is an Orca worker running on an **OpenCode free/cheap agent** in its own worktree off `origin/staging` (see `SKILL.md` § Delegating with Orca). Use this cloud-delegation path only when the local machine is constrained and the owner explicitly enables cloud sessions for MYM. Read once per session when using this fallback: `autonomous-delivery/references/cloud-execution.md`. This file only holds what is the Jungla's.
 
 ## Before the first launch of the day
 
-1. Environment id: `$JUNGLA_STATE_DIR/cloud-pilot/bunkai-env.id`, passed per launch, never through `/remote-env`.
+1. Environment id: `$JUNGLA_STATE_DIR/cloud-pilot/${JUNGLA_PROJECT}-env.id` (e.g. `mym-env.id`), passed per launch, never through `/remote-env`.
 2. Web login of the profile: `autonomous-delivery/scripts/cloud/wake-session.sh --check` (exit 0). A browser already open on that profile is somebody else's: wait, never close it.
 3. The `claude` sign-in is valid. An expired sign-in or profile is an owner request (`references/owner-requests.md`).
 

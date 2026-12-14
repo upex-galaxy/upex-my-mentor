@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The Jungla's Slack, always as the Aurora bot (SLACK_MCP_BOT_TOKEN, never printed), never with the
-# claude.ai Slack connector (that one posts as the owner).
+# The Jungla's Slack, always as the Aurora bot (SLACK_MCP_BOT_TOKEN, never printed), never with a
+# personal Slack connector (that one posts as the owner).
 #
 #   slack.sh channel
 #       resolves the Jungla channel (JUNGLA_SLACK_CHANNEL_NAME): finds it among the channels the bot
