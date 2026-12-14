@@ -864,7 +864,7 @@ test('renders mentor name', () => {
 - [React Documentation](https://react.dev)
 - [TailwindCSS Documentation](https://tailwindcss.com/docs)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs)
-- [Design System Documentation](.context/design-system.md)
+- [Design System Documentation](./design-system.md)
 - [Setup Guide](../SETUP.md)
 
 ---
