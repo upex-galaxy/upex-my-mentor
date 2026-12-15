@@ -69,6 +69,7 @@
     "scripts/worktree-audit.ts",
     "eslint.config.base.js",
     "guard-eslint-plugin.js",
-    "eslint.config.tooling.mjs"
+    "eslint.config.tooling.mjs",
+    "eslint.config.mjs"
   ]
 }

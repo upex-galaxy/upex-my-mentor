@@ -30,9 +30,9 @@ const features = [
 
 export function Features() {
   return (
-    <section data-testid="featuresSection" className="py-20">
+    <section data-testid="featuresSection" className="py-12 md:py-16">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 data-testid="section_title" className="text-3xl font-bold mb-4 sm:text-4xl">
             ¿Por qué MyMentor?
           </h2>

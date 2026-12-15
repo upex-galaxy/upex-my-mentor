@@ -63,6 +63,15 @@ export function Footer() {
                   Conviértete en Mentor
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/qa"
+                  data-testid="footer_qa_guide_link"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Guía QA
+                </Link>
+              </li>
             </ul>
           </div>
 

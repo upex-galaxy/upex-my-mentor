@@ -9,6 +9,7 @@
 
 import { OpenAPIRegistry, OpenApiGeneratorV3, extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi'
 import { z } from 'zod'
+import { APP_URLS, getBaseUrl } from '@/lib/urls'
 
 // Extend Zod with OpenAPI methods
 extendZodWithOpenApi(z)
@@ -71,8 +72,26 @@ registry.registerComponent('securitySchemes', 'stripeSignature', {
 // OpenAPI Document Generator
 // ============================================================================
 
-export function generateOpenAPIDocument() {
+export function generateOpenAPIDocument(preferredOrigin?: string) {
   const generator = new OpenApiGeneratorV3(registry.definitions)
+  const activeBase = (preferredOrigin || getBaseUrl()).replace(/\/+$/, '')
+  const candidateServers = [
+    {
+      url: `${activeBase}/api`,
+      description: 'Active environment server',
+    },
+    {
+      url: `${APP_URLS.staging}/api`,
+      description: 'Staging server',
+    },
+    {
+      url: `${APP_URLS.production}/api`,
+      description: 'Production server',
+    },
+  ]
+  const servers = candidateServers.filter(
+    (server, index, list) => list.findIndex((item) => item.url === server.url) === index
+  )
 
   return generator.generateDocument({
     openapi: '3.0.3',
@@ -197,20 +216,7 @@ For comprehensive guides including Postman collections and Playwright integratio
         name: 'Private',
       },
     },
-    servers: [
-      {
-        url: 'http://localhost:3000/api',
-        description: 'Development server',
-      },
-      {
-        url: 'https://staging-upexmymentor.vercel.app/api',
-        description: 'Staging server',
-      },
-      {
-        url: 'https://upexmymentor.vercel.app/api',
-        description: 'Production server',
-      },
-    ],
+    servers,
     tags: [
       {
         name: 'Payments',
