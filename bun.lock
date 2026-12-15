@@ -6,6 +6,7 @@
       "name": "upex-my-mentor",
       "dependencies": {
         "@asteasolutions/zod-to-openapi": "7.3.4",
+        "@clack/prompts": "^1.8.1",
         "@hookform/resolvers": "3.10.0",
         "@inquirer/prompts": "^8.1.0",
         "@radix-ui/react-checkbox": "^1.3.3",
@@ -46,7 +47,6 @@
       },
       "devDependencies": {
         "@antfu/eslint-config": "^10.0.0",
-        "@clack/prompts": "^1.8.1",
         "@types/bun": "^1.4.4",
         "@types/node": "^22",
         "@types/react": "^19",
