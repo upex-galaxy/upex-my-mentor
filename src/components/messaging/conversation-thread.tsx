@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { MessageBubble } from './message-bubble';
 import { markConversationAsRead, sendReplyToConversation } from '@/lib/actions/messaging';
 import { useNotification } from '@/contexts/notification-context';
+import { isSvgUrl } from '@/lib/utils';
 import { MIN_MESSAGE_LENGTH, MAX_MESSAGE_LENGTH } from '@/types';
 import type { ConversationThreadProps, MessageWithSender } from '@/types';
 
@@ -147,6 +148,7 @@ export function ConversationThread({
                 alt={otherParticipant.name || 'Usuario'}
                 fill
                 className="object-cover"
+                unoptimized={isSvgUrl(otherParticipant.photo_url)}
               />
             </div>
           ) : (

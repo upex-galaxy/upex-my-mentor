@@ -20,6 +20,7 @@ import {
   sendReplyToConversation,
 } from '@/lib/actions/messaging';
 import { useNotification } from '@/contexts/notification-context';
+import { isSvgUrl } from '@/lib/utils';
 import { MIN_MESSAGE_LENGTH, MAX_MESSAGE_LENGTH } from '@/types';
 import type { QuickReplyModalProps, MessageWithSender } from '@/types';
 
@@ -184,6 +185,7 @@ export function QuickReplyModal({
                   alt={otherParticipant.name || 'Usuario'}
                   fill
                   className="object-cover"
+                  unoptimized={isSvgUrl(otherParticipant.photo_url)}
                 />
               </div>
             ) : (

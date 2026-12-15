@@ -1,1 +1,1 @@
-export { cn } from '@platform/utils'
+export { cn, isSvgUrl } from '@platform/utils'

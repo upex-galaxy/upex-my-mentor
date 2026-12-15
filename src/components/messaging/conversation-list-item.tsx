@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { cn } from '@/lib/utils';
+import { cn, isSvgUrl } from '@/lib/utils';
 import { formatDistance, format, isSameDay, subDays } from 'date-fns';
 import { es } from 'date-fns/locale';
 import type { ConversationListItemProps } from '@/types';
@@ -105,6 +105,7 @@ export function ConversationListItem({
               alt={other_participant.name || 'Usuario'}
               fill
               className="object-cover"
+              unoptimized={isSvgUrl(other_participant.photo_url)}
             />
           </div>
         ) : (
