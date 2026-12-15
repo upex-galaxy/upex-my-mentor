@@ -4,7 +4,7 @@
 # zero local coding worktrees or heavy builds run on the owner's Mac.
 #
 # Parameterized entirely by jungla.conf (sourcing it from the sibling skill dir):
-#   JUNGLA_CLOUD_BACKEND  - "antigravity-remote" (default) | "claude-cloud"
+#   JUNGLA_CLOUD_BACKEND  - "claude-cloud" (current) | "antigravity-remote"
 #   JUNGLA_REMOTE_PROJECT - remote project name/ID (e.g. "upex-my-mentor")
 #   JUNGLA_REMOTE_REPO    - GitHub repo "<owner>/<repo>" (e.g. "upex-galaxy/upex-my-mentor")
 #   JUNGLA_BRANCH         - base integration branch for PRs (e.g. "staging")
@@ -31,12 +31,13 @@ SKILL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck disable=SC1091
 . "$SKILL_DIR/jungla.conf"
 
-BACKEND="${JUNGLA_CLOUD_BACKEND:-antigravity-remote}"
+BACKEND="${JUNGLA_CLOUD_BACKEND:-claude-cloud}"
 REMOTE_PROJECT="${JUNGLA_REMOTE_PROJECT:-}"
 REMOTE_REPO="${JUNGLA_REMOTE_REPO:-}"
 BASE_BRANCH="${JUNGLA_BRANCH:-staging}"
 TIMEOUT_SECONDS="${JUNGLA_CLOUD_TIMEOUT:-1800}"
 MODEL="${JUNGLA_CLOUD_MODEL:-}"
+CLAUDE_CLOUD_MODEL_DEFAULT="claude-sonnet-5-5"
 EFFORT="${JUNGLA_CLOUD_EFFORT:-}"
 
 TICKET=""
@@ -161,7 +162,17 @@ build_agy_args() {
 }
 
 build_claude_cloud_args() {
-  CLAUDE_ARGS=(claude --cloud -p "$PROMPT")
+  local model="${MODEL:-$CLAUDE_CLOUD_MODEL_DEFAULT}"
+  case "$model" in
+    claude-*|sonnet|opus|haiku) ;;
+    *) model="$CLAUDE_CLOUD_MODEL_DEFAULT" ;;
+  esac
+  CLOUD_MODEL="$model"
+  CLAUDE_ARGS=(claude --model "$CLOUD_MODEL" --permission-mode auto)
+  if [ -n "$EFFORT" ]; then
+    CLAUDE_ARGS+=(--effort "$EFFORT")
+  fi
+  CLAUDE_ARGS+=(--cloud "$PROMPT")
 }
 
 if [ -z "$LOG_FILE" ]; then
@@ -299,6 +310,7 @@ PYEOF
       echo "=== DRY RUN: cloud-worker.sh ==="
       echo "Backend:        $BACKEND"
       echo "Ticket:         $TICKET"
+      echo "Model:          $CLOUD_MODEL"
       echo "Remote repo:    $REMOTE_REPO"
       echo "Base branch:    $BASE_BRANCH"
       echo "Timeout:        ${TIMEOUT_SECONDS}s"
@@ -317,7 +329,8 @@ PYEOF
 
     command -v claude >/dev/null 2>&1 || die "claude CLI not found in PATH"
     mkdir -p "$(dirname "$LOG_FILE")"
-    "${CLAUDE_ARGS[@]}" | tee "$LOG_FILE"
+    # claude --cloud needs a TTY, so run it under script(1) (macOS form) and keep the log.
+    script -q "$LOG_FILE" "${CLAUDE_ARGS[@]}" </dev/null
     ;;
 
   *)

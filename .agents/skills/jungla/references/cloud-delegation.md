@@ -1,4 +1,6 @@
-# Cloud Delegation (`agy --remote-agent`)
+# Cloud Delegation (`claude --cloud` now, `agy --remote-agent` later)
+
+> 2026-12-15: Antigravity is out of quota until ~2026-12-19 (owner decision). `JUNGLA_CLOUD_BACKEND="claude-cloud"` and `JUNGLA_CLOUD_MODEL="claude-sonnet-5-5"` run cloud workers on Claude Code cloud (Sonnet, `--permission-mode auto`; `claude --cloud` needs a TTY, so the script runs it under `script`). The sections below about `agy` apply again when the backend goes back to `antigravity-remote` (and the model back to `gemini-4-neon-medium`).
 
 Heavy ticket implementation (cloning, `bun install`, builds, typechecks, test suites, lint, and PR creation) can be delegated 100% to a Google-managed Linux cloud devbox through `scripts/cloud-worker.sh`, keeping zero local coding worktrees and zero heavy builds on the owner's Mac.
 
@@ -8,7 +10,7 @@ All per-project values come from `jungla.conf`, so the exact same wrapper and re
 
 | Variable | Role | Example (`upex-my-mentor`) |
 | --- | --- | --- |
-| `JUNGLA_CLOUD_BACKEND` | Cloud execution backend (`antigravity-remote` default, or `claude-cloud` fallback hook) | `"antigravity-remote"` |
+| `JUNGLA_CLOUD_BACKEND` | Cloud execution backend (`claude-cloud` current, or `antigravity-remote` when it returns) | `"claude-cloud"` |
 | `JUNGLA_REMOTE_PROJECT` | Antigravity Remote project name or ID passed to `--project` | `"upex-my-mentor"` |
 | `JUNGLA_REMOTE_REPO` | Target GitHub repository (`<owner>/<repo>`) cloned inside the devbox | `"upex-galaxy/upex-my-mentor"` |
 | `JUNGLA_BRANCH` | Integration base branch targeted by the worker's PR | `"staging"` |
@@ -37,7 +39,7 @@ Supported flags:
 - `--project <name>`: overrides `JUNGLA_REMOTE_PROJECT`.
 - `--repo <owner/repo>`: overrides `JUNGLA_REMOTE_REPO`.
 - `--base-branch <branch>`: overrides `JUNGLA_BRANCH`.
-- `--backend <antigravity-remote|claude-cloud>`: overrides `JUNGLA_CLOUD_BACKEND`.
+- `--backend <claude-cloud|antigravity-remote>`: overrides `JUNGLA_CLOUD_BACKEND`.
 - `--timeout <seconds>`: max wall-clock wait before terminating (default `1800`).
 - `--log-file <path>`: ANSI-stripped transcript path (default `$JUNGLA_STATE_DIR/runs/cloud-<ticket>-<ts>.log`).
 - `--dry-run`: prints the exact command and prompt without launching a remote session.
