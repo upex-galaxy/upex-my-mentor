@@ -7,7 +7,7 @@ import { MessageSquare, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { cn, isSvgUrl } from '@/lib/utils';
 import { formatDistanceToNow, format, isToday, isYesterday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { useNotification } from '@/contexts/notification-context';
@@ -88,6 +88,7 @@ function WidgetConversationItem({
               alt={other_participant.name || 'Usuario'}
               fill
               className="object-cover"
+              unoptimized={isSvgUrl(other_participant.photo_url)}
             />
           </div>
         ) : (
