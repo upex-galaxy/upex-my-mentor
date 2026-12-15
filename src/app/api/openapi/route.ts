@@ -1,31 +1,22 @@
-/**
- * GET /api/openapi
- *
- * Serves the OpenAPI specification for the Next.js custom API endpoints.
- * This spec is auto-generated from Zod schemas and always up-to-date.
- *
- * Usage:
- * - Redoc/Swagger UI: Point to this URL
- * - Postman: Import from this URL
- * - MCP OpenAPI Server: Use this as OPENAPI_SPEC_PATH
- */
+import { NextResponse, type NextRequest } from 'next/server'
+import { generateOpenAPIDocument } from '@features/api-docs'
 
-import { NextResponse } from 'next/server'
-import { generateOpenAPIDocument } from '@/lib/openapi'
-
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
-    const document = generateOpenAPIDocument()
+    const requestOrigin = request.nextUrl?.origin
+    const document = generateOpenAPIDocument(
+      requestOrigin && requestOrigin !== 'null' ? requestOrigin : undefined
+    )
+
+    const isProdDeployment = process.env.VERCEL_ENV === 'production'
 
     return NextResponse.json(document, {
       headers: {
-        // Allow CORS for documentation tools
         'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET',
-        // Cache for 1 hour in development, 1 day in production
-        'Cache-Control': process.env.NODE_ENV === 'production'
-          ? 'public, max-age=86400, s-maxage=86400'
-          : 'no-cache',
+        'Access-Control-Allow-Methods': 'GET, OPTIONS',
+        'Cache-Control': isProdDeployment
+          ? 'public, max-age=300, s-maxage=300'
+          : 'no-store',
       },
     })
   } catch (error) {
@@ -38,7 +29,6 @@ export async function GET() {
   }
 }
 
-// Handle OPTIONS for CORS preflight
 export async function OPTIONS() {
   return new NextResponse(null, {
     status: 204,

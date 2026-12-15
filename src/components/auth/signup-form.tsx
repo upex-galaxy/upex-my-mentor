@@ -97,7 +97,7 @@ export function SignupForm({ defaultRole }: SignupFormProps) {
         <div data-testid="server_error_alert" className="p-3 text-sm text-destructive bg-destructive/10 rounded-md">
           {serverError}
           {serverError.includes('iniciar sesión') && (
-            <Link href="/login" className="block mt-1 text-primary hover:underline font-medium">
+            <Link href="/login" className="block mt-1 text-link hover:underline font-medium">
               Ir a iniciar sesión
             </Link>
           )}
@@ -165,7 +165,7 @@ export function SignupForm({ defaultRole }: SignupFormProps) {
       {/* Login Link */}
       <div className="text-sm text-center text-muted-foreground">
         ¿Ya tienes una cuenta?{' '}
-        <Link href="/login" data-testid="login_link" className="text-primary hover:underline font-medium">
+        <Link href="/login" data-testid="login_link" className="text-link hover:underline font-medium">
           Inicia sesión
         </Link>
       </div>

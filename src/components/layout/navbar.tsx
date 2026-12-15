@@ -102,9 +102,16 @@ export function Navbar() {
             <Link
               href="/how-it-works"
               data-testid="how_it_works_link"
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="text-sm font-medium hover:text-link transition-colors whitespace-nowrap"
             >
               Cómo Funciona
+            </Link>
+            <Link
+              href="/qa"
+              data-testid="qa_guide_link"
+              className="text-sm font-medium hover:text-link transition-colors whitespace-nowrap"
+            >
+              Guía QA
             </Link>
 
             {/* Spacer */}
@@ -177,16 +184,16 @@ export function Navbar() {
                     <span className="text-sm font-medium">{displayName}</span>
                     <RoleBadge role={user.role} floating />
                   </div>
-                  <Link href="/profile/edit">
-                    <Button
-                      data-testid="settings_button"
-                      variant="ghost"
-                      size="icon"
-                      title="Editar perfil"
-                    >
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="icon"
+                    title="Editar perfil"
+                  >
+                    <Link href="/profile/edit" data-testid="settings_button" aria-label="Editar perfil">
                       <Settings className="h-4 w-4" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                   <Button
                     data-testid="logout_button"
                     variant="ghost"
@@ -200,12 +207,12 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Link href="/login">
-                  <Button data-testid="login_button" variant="ghost">Iniciar Sesión</Button>
-                </Link>
-                <Link href="/signup">
-                  <Button data-testid="signup_button">Registrarse</Button>
-                </Link>
+                <Button asChild variant="ghost">
+                  <Link href="/login" data-testid="login_button">Iniciar Sesión</Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/signup" data-testid="signup_button">Registrarse</Link>
+                </Button>
               </>
             )}
 
@@ -217,9 +224,12 @@ export function Navbar() {
           <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
             <button
+              type="button"
               data-testid="mobile_menu_button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Abrir menú"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -256,10 +266,18 @@ export function Navbar() {
             <Link
               href="/how-it-works"
               data-testid="mobile_how_it_works_link"
-              className="block py-2 text-sm font-medium hover:text-primary"
+              className="block py-2 text-sm font-medium hover:text-link"
               onClick={() => setMobileMenuOpen(false)}
             >
               Cómo Funciona
+            </Link>
+            <Link
+              href="/qa"
+              data-testid="mobile_qa_guide_link"
+              className="block py-2 text-sm font-medium hover:text-link"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Guía QA
             </Link>
 
             {isLoading ? (
@@ -334,12 +352,16 @@ export function Navbar() {
                 </div>
 
                 <div className="border-t border-border pt-3 mt-3 space-y-2">
-                  <Link href="/profile/edit" onClick={() => setMobileMenuOpen(false)}>
-                    <Button data-testid="mobile_settings_button" variant="outline" className="w-full">
+                  <Button asChild variant="outline" className="w-full">
+                    <Link
+                      href="/profile/edit"
+                      data-testid="mobile_settings_button"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
                       <Settings className="h-4 w-4 mr-2" />
                       Editar Perfil
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                   <Button
                     data-testid="mobile_logout_button"
                     variant="outline"
@@ -356,14 +378,24 @@ export function Navbar() {
               </>
             ) : (
               <div className="space-y-2 pt-3 border-t border-border">
-                <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button data-testid="mobile_login_button" variant="ghost" className="w-full">
+                <Button asChild variant="ghost" className="w-full">
+                  <Link
+                    href="/login"
+                    data-testid="mobile_login_button"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     Iniciar Sesión
-                  </Button>
-                </Link>
-                <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
-                  <Button data-testid="mobile_signup_button" className="w-full">Registrarse</Button>
-                </Link>
+                  </Link>
+                </Button>
+                <Button asChild className="w-full">
+                  <Link
+                    href="/signup"
+                    data-testid="mobile_signup_button"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Registrarse
+                  </Link>
+                </Button>
               </div>
             )}
           </div>

@@ -1,4 +1,14 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": ["./.oxlintrc.base.json"]
+  "extends": ["./.oxlintrc.base.json"],
+  "settings": {
+    "guard": {
+      "layers": {
+        "platform": ["src/platform/**", "src/components/ui/**", "src/types/supabase.ts"],
+        "adapters": ["src/adapters/**"],
+        "features": ["src/features/**"],
+        "app": ["src/app/**"]
+      }
+    }
+  }
 }
