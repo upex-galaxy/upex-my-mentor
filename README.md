@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This repository moved to https://github.com/upex-galaxy/upex-mymentor and is archived. Open issues and pull requests there.
+
 # 🗺️ BIG PICTURE - Arquitectura Completa del Repositorio
 
 ## 📂 Estructura Visual Completa
