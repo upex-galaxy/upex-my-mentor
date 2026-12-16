@@ -9,6 +9,7 @@
 
 import { OpenAPIRegistry, OpenApiGeneratorV3, extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi'
 import { z } from 'zod'
+import { APP_URLS, getBaseUrl } from '@/lib/urls'
 
 // Extend Zod with OpenAPI methods
 extendZodWithOpenApi(z)
@@ -26,6 +27,22 @@ registry.registerComponent('securitySchemes', 'cookieAuth', {
   in: 'cookie',
   name: 'sb-ionevzckjyxtpmyenbxc-auth-token',
   description: 'Supabase session cookie. Obtained automatically after login via the web app.',
+})
+
+// Bearer token authentication (Supabase JWT)
+registry.registerComponent('securitySchemes', 'bearerAuth', {
+  type: 'http',
+  scheme: 'bearer',
+  bearerFormat: 'JWT',
+  description: `Supabase access_token for API testing (Postman, mobile apps, etc.).
+
+**How to obtain:**
+1. POST to \`https://ionevzckjyxtpmyenbxc.supabase.co/auth/v1/token?grant_type=password\`
+2. Headers: \`apikey: SUPABASE_ANON_KEY\`, \`Content-Type: application/json\`
+3. Body: \`{"email": "user@example.com", "password": "password"}\`
+4. Use the \`access_token\` from the response
+
+**Note:** Token expires in 1 hour. Use \`refresh_token\` to renew.`,
 })
 
 // API Key authentication (for internal endpoints)
@@ -55,8 +72,26 @@ registry.registerComponent('securitySchemes', 'stripeSignature', {
 // OpenAPI Document Generator
 // ============================================================================
 
-export function generateOpenAPIDocument() {
+export function generateOpenAPIDocument(preferredOrigin?: string) {
   const generator = new OpenApiGeneratorV3(registry.definitions)
+  const activeBase = (preferredOrigin || getBaseUrl()).replace(/\/+$/, '')
+  const candidateServers = [
+    {
+      url: `${activeBase}/api`,
+      description: 'Active environment server',
+    },
+    {
+      url: `${APP_URLS.staging}/api`,
+      description: 'Staging server',
+    },
+    {
+      url: `${APP_URLS.production}/api`,
+      description: 'Production server',
+    },
+  ]
+  const servers = candidateServers.filter(
+    (server, index, list) => list.findIndex((item) => item.url === server.url) === index
+  )
 
   return generator.generateDocument({
     openapi: '3.0.3',
@@ -161,7 +196,7 @@ For comprehensive guides including Postman collections and Playwright integratio
 - **authentication-guide.md** - Complete auth guide with examples
 - **postman-guide.md** - Ready-to-use Postman collection
 - **playwright-integration.md** - Automated testing setup
-- **system-architecture.md** - Full system architecture diagrams
+- **api-architecture.md** - Full system architecture diagrams
 
 ---
 
@@ -171,7 +206,7 @@ For comprehensive guides including Postman collections and Playwright integratio
 |------------|-----|
 | Development | \`http://localhost:3000/api\` |
 | Staging | \`https://staging-upexmymentor.vercel.app/api\` |
-| Production | \`https://upexmymentor.vercel.app/api\` |
+| Production | \`https://mymentor.upexgalaxy.com/api\` |
       `.trim(),
       contact: {
         name: 'Upex QA Team',
@@ -181,20 +216,7 @@ For comprehensive guides including Postman collections and Playwright integratio
         name: 'Private',
       },
     },
-    servers: [
-      {
-        url: 'http://localhost:3000/api',
-        description: 'Development server',
-      },
-      {
-        url: 'https://staging-upexmymentor.vercel.app/api',
-        description: 'Staging server',
-      },
-      {
-        url: 'https://upexmymentor.vercel.app/api',
-        description: 'Production server',
-      },
-    ],
+    servers,
     tags: [
       {
         name: 'Payments',

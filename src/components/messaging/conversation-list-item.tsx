@@ -1,37 +1,55 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { cn } from '@/lib/utils';
-import { formatDistanceToNow, format, isToday, isYesterday } from 'date-fns';
+import { cn, isSvgUrl } from '@/lib/utils';
+import { formatDistance, format, isSameDay, subDays } from 'date-fns';
 import { es } from 'date-fns/locale';
 import type { ConversationListItemProps } from '@/types';
 
-/**
- * MYM-57: Format relative timestamp for conversation list
- */
-function formatConversationTime(dateString: string | null | undefined): string {
+const subscribeNoop = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+export function formatConversationDateFallback(
+  dateString: string | null | undefined,
+): string {
   if (!dateString) return '';
 
   const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return '';
 
-  if (isToday(date)) {
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const year = date.getUTCFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+export function formatConversationTime(
+  dateString: string | null | undefined,
+  now: Date = new Date(),
+): string {
+  if (!dateString) return '';
+
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return '';
+
+  if (isSameDay(date, now)) {
     return format(date, 'HH:mm');
   }
 
-  if (isYesterday(date)) {
+  if (isSameDay(date, subDays(now, 1))) {
     return 'Ayer';
   }
 
-  // Check if within the last week
-  const weekAgo = new Date();
+  const weekAgo = new Date(now);
   weekAgo.setDate(weekAgo.getDate() - 7);
 
   if (date > weekAgo) {
-    return formatDistanceToNow(date, { addSuffix: false, locale: es });
+    return formatDistance(date, now, { addSuffix: false, locale: es });
   }
 
-  // For older conversations
   return format(date, 'dd/MM/yyyy');
 }
 
@@ -51,6 +69,15 @@ export function ConversationListItem({
   isActive = false,
 }: ConversationListItemProps) {
   const { other_participant, last_message, unread_count } = conversation;
+  const isHydrated = useSyncExternalStore(
+    subscribeNoop,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+  const timestamp = last_message?.created_at || conversation.updated_at;
+  const formattedTime = isHydrated
+    ? formatConversationTime(timestamp)
+    : formatConversationDateFallback(timestamp);
 
   // Build the message preview
   let messagePreview = 'Nueva conversación';
@@ -78,6 +105,7 @@ export function ConversationListItem({
               alt={other_participant.name || 'Usuario'}
               fill
               className="object-cover"
+              unoptimized={isSvgUrl(other_participant.photo_url)}
             />
           </div>
         ) : (
@@ -112,7 +140,7 @@ export function ConversationListItem({
             data-testid="conversation_timestamp"
             className="text-xs text-muted-foreground flex-shrink-0"
           >
-            {formatConversationTime(last_message?.created_at || conversation.updated_at)}
+            {formattedTime}
           </span>
         </div>
 

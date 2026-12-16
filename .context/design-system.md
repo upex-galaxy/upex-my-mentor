@@ -38,6 +38,27 @@
 | **Destructive** | `0 84.2% 60.2%` | Errores, validaciones fallidas, acciones destructivas |
 | **Destructive Foreground** | `0 0% 98%` | Texto en elementos destructivos |
 
+### Status Tokens (Success / Warning)
+
+Semantic status colors defined in `src/app/globals.css` (`:root` and `.dark`) and mapped in `tailwind.config.ts`. Use them instead of `green-*` / `yellow-*` utilities so both themes work.
+
+| Token | Tailwind classes | Light | Dark | Use |
+|-------|------------------|-------|------|-----|
+| **Success** | `text-success` | `142 76% 36%` | `142 65% 50%` | Status icons |
+| **Success Foreground** | `text-success-foreground` | `142 64% 24%` | `142 70% 82%` | Text on success surfaces |
+| **Success Soft** | `bg-success-soft` | `138 76% 97%` | `142 40% 10%` | Card/alert background |
+| **Success Muted** | `bg-success-muted` | `141 84% 93%` | `142 40% 15%` | Badge background, inner borders |
+| **Success Border** | `border-success-border` | `141 79% 85%` | `142 40% 24%` | Badge/alert borders |
+| **Warning** | `text-warning` | `41 96% 40%` | `43 90% 55%` | Status icons |
+| **Warning Foreground** | `text-warning-foreground` | `32 81% 29%` | `45 90% 82%` | Text on warning surfaces |
+| **Warning Soft** | `bg-warning-soft` | `55 92% 95%` | `40 50% 10%` | Card/alert background |
+| **Warning Muted** | `bg-warning-muted` | `55 97% 88%` | `40 50% 15%` | Badge background, inner borders |
+| **Warning Border** | `border-warning-border` | `53 98% 77%` | `40 50% 26%` | Badge/alert borders |
+
+Light values equal Tailwind green/yellow 600, 800, 50, 100 and 200. Text pairs (`foreground` on `soft` or `muted`) meet WCAG AA in both themes. `text-success` and `text-warning` are for icons only (3:1 non-text contrast), never body text.
+
+Applied in: `src/components/payments/connect-bank-account-card.tsx`, `src/components/payments/stripe-connect-status-badge.tsx`. A test (`src/components/payments/theme-tokens.test.ts`) fails if those files use `green-*` or `yellow-*` classes.
+
 ### Colores de Gráficos (Chart)
 
 | Color | HSL | Uso |

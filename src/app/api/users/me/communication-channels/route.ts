@@ -7,7 +7,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { createServer } from '@/lib/supabase/server'
+import { createServerFromRequest } from '@/lib/supabase/server'
 import {
   mapChannelRowToDomain,
   isValidChannelType,
@@ -37,9 +37,9 @@ type ApiResponse = SuccessResponse | ErrorResponse
 /**
  * GET: Get all channels for authenticated user (includes inactive)
  */
-export async function GET(): Promise<NextResponse<ApiResponse>> {
+export async function GET(request: NextRequest): Promise<NextResponse<ApiResponse>> {
   try {
-    const supabase = await createServer()
+    const supabase = await createServerFromRequest(request)
 
     // Get authenticated user
     const { data: { user }, error: authError } = await supabase.auth.getUser()
@@ -99,7 +99,7 @@ export async function GET(): Promise<NextResponse<ApiResponse>> {
  */
 export async function PUT(request: NextRequest): Promise<NextResponse<ApiResponse>> {
   try {
-    const supabase = await createServer()
+    const supabase = await createServerFromRequest(request)
 
     // Get authenticated user
     const { data: { user }, error: authError } = await supabase.auth.getUser()
@@ -112,6 +112,35 @@ export async function PUT(request: NextRequest): Promise<NextResponse<ApiRespons
           message: 'Debes iniciar sesión para actualizar tus canales',
         },
         { status: 401 }
+      )
+    }
+
+    // MYM-129: Validate user is a mentor (only mentors can have communication channels)
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single()
+
+    if (profileError || !profile) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'PROFILE_NOT_FOUND',
+          message: 'No se encontró el perfil del usuario',
+        },
+        { status: 404 }
+      )
+    }
+
+    if (profile.role !== 'mentor') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'FORBIDDEN',
+          message: 'Solo los mentores pueden configurar canales de comunicación',
+        },
+        { status: 403 }
       )
     }
 
@@ -206,9 +235,10 @@ export async function PUT(request: NextRequest): Promise<NextResponse<ApiRespons
       (existingChannels ?? []).map((c) => [c.channel_type, c.id])
     )
 
-    // Prepare upsert data
+    // Prepare upsert data - MYM-121: Never include id field
+    // PostgREST requires consistent columns across all rows in batch upsert.
+    // The UNIQUE constraint on (user_id, channel_type) handles update vs insert.
     const upsertData = validatedChannels.map((channel) => ({
-      id: existingByType.get(channel.type) ?? undefined,
       user_id: user.id,
       channel_type: channel.type,
       handle: channel.handle,

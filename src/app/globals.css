@@ -10,19 +10,30 @@
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 271 91% 65%; /* Purple-500 */
-    --primary-foreground: 0 0% 98%;
+    --primary: 263 70% 48%;
+    --primary-foreground: 0 0% 100%;
+    --link: 263 70% 46%;
     --secondary: 277 91% 70%; /* Violet-400 */
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted-foreground: 240 3.8% 42%;
     --accent: 328 86% 70%; /* Fuchsia-400 */
     --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 271 91% 65%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5.9% 86%;
+    --input: 240 5.9% 84%;
+    --ring: 263 70% 48%;
+    --success: 142 76% 36%;
+    --success-foreground: 142 64% 24%;
+    --success-soft: 138 76% 97%;
+    --success-muted: 141 84% 93%;
+    --success-border: 141 79% 85%;
+    --warning: 41 96% 40%;
+    --warning-foreground: 32 81% 29%;
+    --warning-soft: 55 92% 95%;
+    --warning-muted: 55 97% 88%;
+    --warning-border: 53 98% 77%;
     --radius: 0.5rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -32,30 +43,42 @@
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 271 91% 65%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 277 91% 70%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 328 86% 70%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 271 91% 65%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    /* Modern dark mode - Linear/Vercel inspired */
+    --background: 224 71% 4%;        /* Deep slate-blue black */
+    --foreground: 213 31% 91%;       /* Soft white with slight warmth */
+    --card: 224 71% 6%;              /* Slightly lighter than bg */
+    --card-foreground: 213 31% 91%;
+    --popover: 224 71% 6%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 263 70% 56%;
+    --primary-foreground: 0 0% 100%;
+    --link: 263 90% 78%;
+    --secondary: 215 28% 17%;        /* Muted slate for secondary */
+    --secondary-foreground: 213 31% 91%;
+    --muted: 223 47% 11%;            /* Dark slate for muted areas */
+    --muted-foreground: 215 20% 70%; /* Readable muted text */
+    --accent: 263 60% 50%;           /* Subtle violet accent */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;        /* Balanced red */
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 34% 22%;           /* Visible but subtle borders */
+    --input: 216 34% 24%;
+    --ring: 263 85% 72%;
+    --success: 142 65% 50%;
+    --success-foreground: 142 70% 82%;
+    --success-soft: 142 40% 10%;
+    --success-muted: 142 40% 15%;
+    --success-border: 142 40% 24%;
+    --warning: 43 90% 55%;
+    --warning-foreground: 45 90% 82%;
+    --warning-soft: 40 50% 10%;
+    --warning-muted: 40 50% 15%;
+    --warning-border: 40 50% 26%;
+    --chart-1: 221 83% 53%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 263 70% 58%;
+    --chart-5: 339 80% 60%;
   }
 }
 
@@ -66,4 +89,79 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Glassmorphism utilities */
+@layer utilities {
+  .glass {
+    @apply bg-background/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 shadow-lg;
+  }
+
+  .glass-subtle {
+    @apply bg-background/60 backdrop-blur-md;
+  }
+}
+
+/* Caustic light animation */
+@keyframes caustic-float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(20px, -15px) rotate(1deg);
+  }
+  66% {
+    transform: translate(-15px, 10px) rotate(-1deg);
+  }
+}
+
+.animate-caustic {
+  animation: caustic-float 20s ease-in-out infinite;
+}
+
+.animate-caustic-reverse {
+  animation: caustic-float 25s ease-in-out infinite reverse;
+}
+
+/* Gradient text that contrasts well in both modes */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(
+    to right,
+    hsl(271 91% 65%),   /* primary */
+    hsl(328 86% 70%),   /* accent */
+    hsl(277 91% 70%)    /* secondary */
+  );
+}
+
+/* Brighter gradient for dark mode - better contrast */
+.dark .gradient-text {
+  background-image: linear-gradient(
+    to right,
+    hsl(271 91% 75%),   /* brighter primary */
+    hsl(328 86% 78%),   /* brighter accent */
+    hsl(277 91% 80%)    /* brighter secondary */
+  );
+}
+
+/* Simple two-color gradient variant */
+.gradient-text-simple {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(
+    to right,
+    hsl(271 91% 65%),   /* primary */
+    hsl(328 86% 70%)    /* accent */
+  );
+}
+
+.dark .gradient-text-simple {
+  background-image: linear-gradient(
+    to right,
+    hsl(271 91% 75%),   /* brighter primary */
+    hsl(328 86% 80%)    /* brighter accent */
+  );
 }

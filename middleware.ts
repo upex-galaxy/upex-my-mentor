@@ -38,7 +38,18 @@ export async function middleware(req: NextRequest) {
   } = await supabase.auth.getUser()
 
   // Define public routes that don't require authentication
-  const publicRoutes = ['/', '/login', '/signup']
+  const publicRoutes = [
+    '/',
+    '/login',
+    '/signup',
+    '/how-it-works',
+    '/qa',
+    '/api-docu',
+    '/api/openapi',
+    '/api/openapi.json',
+    '/api/qa/session',
+    '/api/mentors',
+  ]
   const isPublicRoute = publicRoutes.includes(req.nextUrl.pathname)
   const isMentorsRoute = req.nextUrl.pathname.startsWith('/mentors')
   const isPasswordResetRoute = req.nextUrl.pathname.startsWith('/password-reset')

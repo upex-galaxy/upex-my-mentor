@@ -25,12 +25,12 @@ const statusConfig: Record<StripeConnectState, {
   pending_verification: {
     label: 'Verificación Pendiente',
     variant: 'secondary',
-    className: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+    className: 'bg-warning-muted text-warning-foreground border-warning-border',
   },
   connected: {
     label: 'Conectado',
     variant: 'default',
-    className: 'bg-green-100 text-green-800 border-green-200',
+    className: 'bg-success-muted text-success-foreground border-success-border',
   },
 }
 
@@ -39,6 +39,7 @@ export function StripeConnectStatusBadge({ state, className }: StripeConnectStat
 
   return (
     <Badge
+      data-testid="stripeConnectStatusBadge"
       variant={config.variant}
       className={cn(config.className, className)}
     >

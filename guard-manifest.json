@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "features": [
+    {
+      "name": "api-docs",
+      "door": "src/features/api-docs/index.ts",
+      "exports": [
+        "generateOpenAPIDocument"
+      ]
+    },
+    {
+      "name": "auth",
+      "door": "src/features/auth/index.ts",
+      "exports": [
+        "QaEnvironmentStatus",
+        "extractSupabaseProjectRef",
+        "getQaEnvironmentStatus",
+        "handleQaSessionPost",
+        "isSameOriginRequest"
+      ]
+    },
+    {
+      "name": "mentor-discovery",
+      "door": "src/features/mentor-discovery/index.ts",
+      "exports": [
+        "MentorListQuery",
+        "MentorListResult",
+        "SkillOption",
+        "formatSkillLabel",
+        "listMentors",
+        "normalizeSkillOptions"
+      ]
+    },
+    {
+      "name": "qa-guide",
+      "door": "src/features/qa-guide/index.ts",
+      "exports": [
+        "QA_GUIDE_METADATA",
+        "QaGuideConfig",
+        "QaShell",
+        "buildQaGuideConfig",
+        "formatShortBuildSha"
+      ]
+    }
+  ],
+  "warnings": []
+}

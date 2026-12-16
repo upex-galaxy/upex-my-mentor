@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
-import { User, LogOut, Menu, Settings, Shield, Wallet, MessageCircle, GraduationCap, BookOpen } from "lucide-react";
+import { User, LogOut, Menu, Settings, Shield, Wallet, MessageCircle, GraduationCap, BookOpen, Phone, Clock } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useState } from "react";
 import { MessagesNavIcon } from "@/components/messaging/messages-nav-icon";
@@ -84,7 +84,7 @@ export function Navbar() {
               className="h-10 w-10 object-contain"
               priority
             />
-            <span className="font-[family-name:var(--font-poppins)] font-bold text-xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent tracking-tight">
+            <span className="font-[family-name:var(--font-poppins)] font-bold text-xl gradient-text-simple tracking-tight">
               MyMentor
             </span>
           </Link>
@@ -102,9 +102,16 @@ export function Navbar() {
             <Link
               href="/how-it-works"
               data-testid="how_it_works_link"
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="text-sm font-medium hover:text-link transition-colors whitespace-nowrap"
             >
               Cómo Funciona
+            </Link>
+            <Link
+              href="/qa"
+              data-testid="qa_guide_link"
+              className="text-sm font-medium hover:text-link transition-colors whitespace-nowrap"
+            >
+              Guía QA
             </Link>
 
             {/* Spacer */}
@@ -132,14 +139,32 @@ export function Navbar() {
 
                 {/* Role-specific links */}
                 {user.role === "mentor" && (
-                  <Link
-                    href="/dashboard/payouts"
-                    data-testid="payouts_link"
-                    className="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
-                  >
-                    <Wallet className="h-4 w-4" />
-                    Pagos
-                  </Link>
+                  <>
+                    <Link
+                      href="/dashboard/mentor/availability"
+                      data-testid="availability_link"
+                      className="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
+                    >
+                      <Clock className="h-4 w-4" />
+                      Disponibilidad
+                    </Link>
+                    <Link
+                      href="/dashboard/payouts"
+                      data-testid="payouts_link"
+                      className="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
+                    >
+                      <Wallet className="h-4 w-4" />
+                      Pagos
+                    </Link>
+                    <Link
+                      href="/dashboard/settings/communication"
+                      data-testid="communication_settings_link"
+                      className="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
+                    >
+                      <Phone className="h-4 w-4" />
+                      Canales
+                    </Link>
+                  </>
                 )}
 
                 {user.role === "admin" && (
@@ -159,16 +184,16 @@ export function Navbar() {
                     <span className="text-sm font-medium">{displayName}</span>
                     <RoleBadge role={user.role} floating />
                   </div>
-                  <Link href="/profile/edit">
-                    <Button
-                      data-testid="settings_button"
-                      variant="ghost"
-                      size="icon"
-                      title="Editar perfil"
-                    >
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="icon"
+                    title="Editar perfil"
+                  >
+                    <Link href="/profile/edit" data-testid="settings_button" aria-label="Editar perfil">
                       <Settings className="h-4 w-4" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                   <Button
                     data-testid="logout_button"
                     variant="ghost"
@@ -182,12 +207,12 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Link href="/login">
-                  <Button data-testid="login_button" variant="ghost">Iniciar Sesión</Button>
-                </Link>
-                <Link href="/signup">
-                  <Button data-testid="signup_button">Registrarse</Button>
-                </Link>
+                <Button asChild variant="ghost">
+                  <Link href="/login" data-testid="login_button">Iniciar Sesión</Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/signup" data-testid="signup_button">Registrarse</Link>
+                </Button>
               </>
             )}
 
@@ -199,9 +224,12 @@ export function Navbar() {
           <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
             <button
+              type="button"
               data-testid="mobile_menu_button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Abrir menú"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -238,10 +266,18 @@ export function Navbar() {
             <Link
               href="/how-it-works"
               data-testid="mobile_how_it_works_link"
-              className="block py-2 text-sm font-medium hover:text-primary"
+              className="block py-2 text-sm font-medium hover:text-link"
               onClick={() => setMobileMenuOpen(false)}
             >
               Cómo Funciona
+            </Link>
+            <Link
+              href="/qa"
+              data-testid="mobile_qa_guide_link"
+              className="block py-2 text-sm font-medium hover:text-link"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Guía QA
             </Link>
 
             {isLoading ? (
@@ -271,15 +307,35 @@ export function Navbar() {
                   </Link>
 
                   {user.role === "mentor" && (
-                    <Link
-                      href="/dashboard/payouts"
-                      data-testid="mobile_payouts_link"
-                      className="flex items-center gap-2 py-2 text-sm font-medium hover:text-primary"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      <Wallet className="h-4 w-4" />
-                      Pagos
-                    </Link>
+                    <>
+                      <Link
+                        href="/dashboard/mentor/availability"
+                        data-testid="mobile_availability_link"
+                        className="flex items-center gap-2 py-2 text-sm font-medium hover:text-primary"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <Clock className="h-4 w-4" />
+                        Disponibilidad
+                      </Link>
+                      <Link
+                        href="/dashboard/payouts"
+                        data-testid="mobile_payouts_link"
+                        className="flex items-center gap-2 py-2 text-sm font-medium hover:text-primary"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <Wallet className="h-4 w-4" />
+                        Pagos
+                      </Link>
+                      <Link
+                        href="/dashboard/settings/communication"
+                        data-testid="mobile_communication_settings_link"
+                        className="flex items-center gap-2 py-2 text-sm font-medium hover:text-primary"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <Phone className="h-4 w-4" />
+                        Canales de Comunicación
+                      </Link>
+                    </>
                   )}
 
                   {user.role === "admin" && (
@@ -296,12 +352,16 @@ export function Navbar() {
                 </div>
 
                 <div className="border-t border-border pt-3 mt-3 space-y-2">
-                  <Link href="/profile/edit" onClick={() => setMobileMenuOpen(false)}>
-                    <Button data-testid="mobile_settings_button" variant="outline" className="w-full">
+                  <Button asChild variant="outline" className="w-full">
+                    <Link
+                      href="/profile/edit"
+                      data-testid="mobile_settings_button"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
                       <Settings className="h-4 w-4 mr-2" />
                       Editar Perfil
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                   <Button
                     data-testid="mobile_logout_button"
                     variant="outline"
@@ -318,14 +378,24 @@ export function Navbar() {
               </>
             ) : (
               <div className="space-y-2 pt-3 border-t border-border">
-                <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button data-testid="mobile_login_button" variant="ghost" className="w-full">
+                <Button asChild variant="ghost" className="w-full">
+                  <Link
+                    href="/login"
+                    data-testid="mobile_login_button"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     Iniciar Sesión
-                  </Button>
-                </Link>
-                <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
-                  <Button data-testid="mobile_signup_button" className="w-full">Registrarse</Button>
-                </Link>
+                  </Link>
+                </Button>
+                <Button asChild className="w-full">
+                  <Link
+                    href="/signup"
+                    data-testid="mobile_signup_button"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Registrarse
+                  </Link>
+                </Button>
               </div>
             )}
           </div>
