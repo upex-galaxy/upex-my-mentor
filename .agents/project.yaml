@@ -5,7 +5,7 @@
 project:
   project_name: Upex My Mentor
   project_key: MYM
-  webapp_domain: upexmymentor.vercel.app
+  webapp_domain: mymentor.upexgalaxy.com
 
 backend:
   backend_repo: upex-galaxy/upex-my-mentor
@@ -412,6 +412,6 @@ environments:
     api_url: https://staging-upexmymentor.vercel.app/api
     db_project_ref: ionevzckjyxtpmyenbxc
   production:
-    web_url: https://upexmymentor.vercel.app
-    api_url: https://upexmymentor.vercel.app/api
+    web_url: https://mymentor.upexgalaxy.com
+    api_url: https://mymentor.upexgalaxy.com/api
     db_project_ref: ionevzckjyxtpmyenbxc

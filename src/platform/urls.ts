@@ -1,7 +1,7 @@
 export const APP_URLS = {
   development: 'http://localhost:3000',
   staging: 'https://staging-upexmymentor.vercel.app',
-  production: 'https://upexmymentor.vercel.app',
+  production: 'https://mymentor.upexgalaxy.com',
 } as const
 
 export type AppEnvironment = keyof typeof APP_URLS
