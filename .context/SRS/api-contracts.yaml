@@ -8,7 +8,7 @@ servers:
     description: Development server
   - url: https://staging-upexmymentor.vercel.app
     description: Staging server
-  - url: https://upexmymentor.vercel.app
+  - url: https://mymentor.upexgalaxy.com
     description: Production server
 
 paths:

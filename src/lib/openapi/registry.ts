@@ -206,7 +206,7 @@ For comprehensive guides including Postman collections and Playwright integratio
 |------------|-----|
 | Development | \`http://localhost:3000/api\` |
 | Staging | \`https://staging-upexmymentor.vercel.app/api\` |
-| Production | \`https://upexmymentor.vercel.app/api\` |
+| Production | \`https://mymentor.upexgalaxy.com/api\` |
       `.trim(),
       contact: {
         name: 'Upex QA Team',

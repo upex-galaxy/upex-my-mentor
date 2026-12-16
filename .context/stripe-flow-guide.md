@@ -187,7 +187,7 @@ Guía completa del flujo de pagos con Stripe en MyMentor.
 
 | Ambiente | URL | Secret Variable |
 |----------|-----|-----------------|
-| Production | `https://upexmymentor.vercel.app/api/stripe/webhook` | `STRIPE_WEBHOOK_SECRET` |
+| Production | `https://mymentor.upexgalaxy.com/api/stripe/webhook` | `STRIPE_WEBHOOK_SECRET` |
 | Staging | `https://staging-upexmymentor.vercel.app/api/stripe/webhook` | `STRIPE_WEBHOOK_SECRET` |
 | Localhost | `localhost:3000/api/stripe/webhook` (via Stripe CLI) | `STRIPE_WEBHOOK_SECRET` |
 
